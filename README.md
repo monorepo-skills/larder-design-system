@@ -6,6 +6,11 @@ Part of the [polyrepo-tax demo](https://github.com/monorepo-skills): a fictional
 platform split across five repositories. The history of this repo is synthetic and was generated to
 show what a polyrepo costs.
 
+| Consumer | Pinned to |
+|---|---|
+| [larder-storefront](https://github.com/monorepo-skills/larder-storefront) | `^2.1.1` |
+| [larder-backoffice](https://github.com/monorepo-skills/larder-backoffice) | `^1.2.0` (two majors in production) |
+
 ```bash
 pnpm install
 pnpm test
