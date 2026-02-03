@@ -7,4 +7,9 @@ describe('Button', () => {
     render(<Button>Checkout</Button>);
     expect(screen.getByRole('button').dataset.variant).toBe('primary');
   });
+
+  it('is disabled while loading', () => {
+    render(<Button loading>Checkout</Button>);
+    expect(screen.getByRole('button')).toHaveProperty('disabled', true);
+  });
 });
