@@ -12,3 +12,15 @@ export const tokens = {
 };
 
 export type Tokens = typeof tokens;
+
+export const darkTokens: Tokens = {
+  ...tokens,
+  color: {
+    brand: '#4cc38a',
+    onBrand: '#0b1410',
+    text: '#e7ece9',
+    muted: '#9aa59f',
+    surface: '#141a17',
+    danger: '#f97066',
+  },
+};
