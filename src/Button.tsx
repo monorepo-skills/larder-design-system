@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import { tokens } from './tokens';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'solid' | 'outline' | 'ghost';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -10,12 +10,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, CSSProperties> = {
-  primary: { background: tokens.color.brand, color: tokens.color.onBrand, border: 'none' },
-  secondary: { background: 'transparent', color: tokens.color.brand, border: `1px solid ${tokens.color.brand}` },
+  solid: { background: tokens.color.brand, color: tokens.color.onBrand, border: 'none' },
+  outline: { background: 'transparent', color: tokens.color.brand, border: `1px solid ${tokens.color.brand}` },
   ghost: { background: 'transparent', color: tokens.color.text, border: 'none' },
 };
 
-export function Button({ variant = 'primary', loading = false, disabled, children, style, ...rest }: ButtonProps) {
+export function Button({ variant = 'solid', loading = false, disabled, children, style, ...rest }: ButtonProps) {
   return (
     <button
       {...rest}
