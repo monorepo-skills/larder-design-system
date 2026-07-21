@@ -1,6 +1,6 @@
 {
   "name": "@larder/ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Larder design system: tokens and React components shared by every Larder web app",
   "type": "module",
   "main": "./dist/index.js",

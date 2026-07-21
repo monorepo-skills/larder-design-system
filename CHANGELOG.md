@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.0
+- New `Toast` component.
+
 ## 2.0.0
 - **Breaking:** Button variants renamed: `primary` → `solid`, `secondary` → `outline`.
 
