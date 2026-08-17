@@ -16,16 +16,17 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
   useEffect(() => {
     if (!open || !ref.current) return;
     const root = ref.current;
-    const items = root.querySelectorAll<HTMLElement>(FOCUSABLE);
-    const first = items[0];
-    const last = items[items.length - 1];
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key !== 'Tab') return;
+      // Query on every Tab: content can re-render and replace the focusable elements.
+      const items = root.querySelectorAll<HTMLElement>(FOCUSABLE);
+      const first = items[0];
+      const last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
     };
-    first?.focus();
+    root.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
