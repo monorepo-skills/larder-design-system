@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.1
+- Modal: keep focus trapped when dialog content re-renders.
+
 ## 2.1.0
 - New `Toast` component.
 
